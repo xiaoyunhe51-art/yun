@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future City 2040・未來城市改造計畫</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Georgia,"Microsoft JhengHei",serif;
+background:#e9e5d5;
+color:#263d32;
+}
+.container{
+max-width:1200px;
+margin:20px auto;
+padding:35px;
+background:#faf7ed;
+border:3px solid #b8a46b;
+border-radius:18px;
+box-shadow:0 8px 30px #0002;
+}
+header{text-align:center;padding:20px 0}
+.tag{
+display:inline-block;
+background:#244e3d;
+color:white;
+padding:9px 20px;
+border-radius:30px;
+font-weight:bold;
+}
+h1{font-size:clamp(32px,5vw,58px);margin:20px 0 10px}
+h2{margin-top:30px}
+p{line-height:1.8}
+hr{border:0;border-top:2px solid #c6ab62;margin:25px 0}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(2,1fr)}
+.three{grid-template-columns:repeat(3,1fr)}
+.card{
+background:#f0ecdf;
+border:2px solid #c8bc96;
+border-radius:12px;
+padding:22px;
+cursor:pointer;
+transition:.2s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 5px 15px #0001}
+.card.selected{border:3px solid #347454;background:#fffdf5}
+.card h3{font-size:23px;margin:12px 0}
+.emoji{font-size:45px}
+.small{font-size:14px;color:#667569}
+button{
+font:inherit;
+cursor:pointer;
+border:1px solid #a58a40;
+border-radius:9px;
+padding:13px 22px;
+background:#d6b653;
+color:#24382e;
+font-weight:bold;
+transition:.2s;
+}
+button:hover{background:#edce70}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{
+background:#244e3d;
+color:white;
+border:none;
+font-size:20px;
+}
+.primary:hover{background:#397456}
+.footer{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+.hidden{display:none!important}
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+}
+.stat{
+background:#e8eee3;
+border-radius:10px;
+padding:18px;
+text-align:center;
+}
+.number{font-size:30px;font-weight:bold;margin:10px}
+.bar{height:9px;background:#cdd5c9;border-radius:8px;overflow:hidden}
+.fill{height:100%;background:#47845d;transition:.4s}
+.event{
+background:#f0ecdf;
+border:2px solid #c8bc96;
+padding:25px;
+border-radius:12px;
+margin-top:25px;
+}
+.choice{
+display:block;
+width:100%;
+text-align:left;
+margin:12px 0;
+background:#fffdf5;
+border:2px solid #b5bfa7;
+line-height:1.7;
+}
+.choice:hover{background:#e1ebd9}
+.feedback{
+background:#e5eddf;
+border-left:5px solid #47845d;
+padding:20px;
+margin-top:20px;
+line-height:1.8;
+}
+.progress{
+height:12px;
+background:#ddd8c7;
+border-radius:10px;
+overflow:hidden;
+margin:15px 0;
+}
+#result{text-align:center}
+.score{font-size:80px;color:#347454;font-weight:bold}
+@media(max-width:700px){
+.container{margin:8px;padding:18px}
+.two,.three{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<section id="home">
+<header>
+<div class="tag">🌏 城市策略經營 × 永續發展 × 未來思考</div>
+<h1>Future City 2040</h1>
+<h2>未來城市改造計畫</h2>
+<p>在24回合內，透過政策決策與資源管理，打造兼顧環境、經濟與社會福祉的理想城市！</p>
+</header>
+
+<hr>
+
+<h2>🗺️ 1. 選擇城市劇本・Scenario</h2>
+<div class="grid two">
+
+<div class="card selected" onclick="selectScenario(0,this)">
+<div class="emoji">🏘️</div>
+<h3>老城再生</h3>
+<b>Old Town Regeneration</b>
+<p>傳統市場逐漸沒落、人口老化、青年外流。你需要重新活化城市空間，建立新的社區生活模式。</p>
+<div class="small">難度：★☆☆｜新手推薦</div>
+</div>
+
+<div class="card" onclick="selectScenario(1,this)">
+<div class="emoji">🏙️</div>
+<h3>新城危機</h3>
+<b>Modern City Crisis</b>
+<p>快速都市化帶來交通壅塞、環境污染與社會疏離。你需要在有限資源下重新平衡城市發展。</p>
+<div class="small">難度：★★★｜進階挑戰</div>
+</div>
+
+</div>
+
+<h2>🧭 2. 選擇城市領導者・Leader</h2>
+
+<div class="grid three">
+
+<div class="card selected" onclick="selectRole(0,this)">
+<div class="emoji">🌱</div>
+<h3>永續規劃師</h3>
+<b>Sustainability Planner</b>
+<p>「城市的未來，始於今日的每一個選擇。」</p>
+<hr>
+<p>初始資金：1500<br>環境品質：65<br>居民滿意度：50</p>
+</div>
+
+<div class="card" onclick="selectRole(1,this)">
+<div class="emoji">🤝</div>
+<h3>社區設計師</h3>
+<b>Community Designer</b>
+<p>「真正的城市，是由人與人的連結所構成。」</p>
+<hr>
+<p>初始資金：1500<br>環境品質：50<br>居民滿意度：65</p>
+</div>
+
+<div class="card" onclick="selectRole(2,this)">
+<div class="emoji">💡</div>
+<h3>科技創新者</h3>
+<b>Technology Innovator</b>
+<p>「科技不是目的，而是改變生活的工具。」</p>
+<hr>
+<p>初始資金：1800<br>環境品質：50<br>居民滿意度：50</p>
+</div>
+
+</div>
+
+<div class="footer">
+<span>🎮 策略決策・情境學習・城市模擬</span>
+<button class="primary" onclick="startGame()">🚀 啟動城市改造！</button>
+<button id="resume" class="hidden" onclick="resumeGame()">繼續上次遊戲</button>
+</div>
+</section>
+
+<section id="game" class="hidden">
+
+<div class="footer">
+<h2>🌏 城市改造進行中</h2>
+<button onclick="goHome()">返回首頁</button>
+</div>
+
+<p id="round"></p>
+<div class="progress">
+<div class="fill" id="progress"></div>
+</div>
+
+<div class="stats">
+<div class="stat">
+💰 城市資金
+<div class="number" id="money"></div>
+</div>
+<div class="stat">
+🌱 環境品質
+<div class="number" id="environment"></div>
+<div class="bar"><div class="fill" id="envBar"></div></div>
+</div>
+<div class="stat">
+😊 居民滿意度
+<div class="number" id="people"></div>
+<div class="bar"><div class="fill" id="peopleBar"></div></div>
+</div>
+<div class="stat">
+🏙️ 城市發展
+<div class="number" id="development"></div>
+<div class="bar"><div class="fill" id="devBar"></div></div>
+</div>
+</div>
+
+<div class="event">
+<div class="tag">城市事件・City Event</div>
+<h2 id="eventTitle"></h2>
+<p id="eventDescription"></p>
+<div id="choices"></div>
+<div id="feedback" class="feedback hidden"></div>
+<button id="next" class="primary hidden" onclick="nextRound()">下一回合 →</button>
+</div>
+
+</section>
+
+<section id="result" class="hidden">
+<header>
+<div class="tag">城市改造成果・Final Report</div>
+<h1>🏆 2040 城市成果報告</h1>
+<div class="score" id="finalScore"></div>
+<h2 id="rank"></h2>
+<p id="summary"></p>
+</header>
+<div class="stats" id="finalStats"></div>
+<div class="event">
+<h2>💭 學習反思</h2>
+<p>你最重視城市的哪一項發展？</p>
+<p>你的政策選擇是否兼顧不同世代的需求？</p>
+<p>當經濟發展與環境保護產生衝突時，你如何取捨？</p>
+<p>如果重新規劃一次，你會改變哪些決策？</p>
+</div>
+<br>
+<button class="primary" onclick="goHome()">重新挑戰</button>
+</section>
+
+</div>
+
+<script>
+
+let scenario=0;
+let role=0;
+let state={};
+let locked=false;
+
+const events=[
+["傳統市場活化","老舊市場面臨人流減少與空間閒置。","打造跨世代共享空間","引進商業品牌","改造綠色生活市場"],
+["極端高溫","夏季熱浪造成居民生活品質下降。","設置社區避暑中心","發展節能產業","增加城市綠地"],
+["青年人口外流","年輕人因缺乏工作機會而離開城市。","建立青年共創基地","提供創業補助","發展永續就業"],
+["交通壅塞","居民每日花費大量時間通勤。","改善公共運輸","導入智慧交通","建立自行車路網"],
+["高齡化社會","高齡人口增加，社區照顧需求上升。","建立共照據點","發展照護科技","改善友善步行環境"],
+["食物浪費","市場每日產生大量剩餘食材。","建立食物共享站","發展循環經濟產業","推動廚餘堆肥"],
+["數位落差","部分居民無法使用數位公共服務。","開設免費數位課程","開發智慧服務平台","建立共享設備中心"],
+["閒置建築","市中心出現許多無人使用的建築。","改造社區活動中心","引進創意產業","建立循環建築示範區"],
+["能源危機","城市用電需求持續增加。","推動居民節電教育","發展智慧電網","設置太陽能設備"],
+["文化流失","地方文化逐漸失去年輕世代的關注。","舉辦跨世代文化活動","發展文化創意商品","保存地方文化空間"],
+["空氣污染","空氣品質下降影響居民健康。","推動健康教育","更新低污染產業設備","擴大綠色交通"],
+["社區疏離","居民之間缺乏互動與信任。","舉辦社區共創活動","建立社區交流平台","打造共享花園"],
+["都市淹水","強降雨導致部分道路與住宅淹水。","建立防災社區","升級智慧排水系統","建造海綿城市"],
+["教育資源不均","不同社區的學習資源存在差距。","設置社區學習中心","發展數位教育","建立戶外學習基地"],
+["健康生活危機","久坐與缺乏運動影響居民健康。","打造市場運動空間","發展智慧健身服務","建立城市健康步道"],
+["地方經濟衰退","小型商家面臨經營困難。","建立社區合作組織","推動地方品牌行銷","發展永續市集"],
+["塑膠垃圾增加","一次性用品造成環境負擔。","推動社區減塑活動","發展循環包裝產業","設置資源回收站"],
+["住宅負擔","年輕家庭難以負擔住宅成本。","推動社會住宅","發展模組化住宅","改造節能住宅"],
+["心理健康","都市生活壓力影響居民心理福祉。","建立社區支持中心","提供數位心理服務","增加自然休憩空間"],
+["觀光發展","城市希望吸引更多外地遊客。","推動地方文化導覽","發展觀光商業設施","建立低碳旅遊路線"],
+["人工智慧普及","AI改變城市工作與生活型態。","推動全民AI素養教育","建立AI創新中心","運用AI監測環境"],
+["水資源短缺","長期乾旱造成城市用水不足。","推動居民節水計畫","導入智慧用水系統","建設雨水回收設施"],
+["跨世代衝突","不同年齡層對城市發展有不同期待。","舉辦跨世代共創工作坊","建立公共意見平台","打造共融公共空間"],
+["2040最終願景","城市即將進入新的發展階段。","打造全民共融城市","打造智慧創新城市","打造低碳永續城市"]
+];
+
+const plans=[
+{cost:100,env:2,people:9,dev:3,lesson:"社區參與能提升居民認同與社會凝聚力，但需要持續投入公共資源。"},
+{cost:130,env:-3,people:2,dev:12,lesson:"科技與經濟投資能促進城市發展，但也可能帶來環境負擔。"},
+{cost:110,env:10,people:3,dev:2,lesson:"永續設計能改善環境品質，但仍需要兼顧經濟與居民需求。"}
+];
+
+function selectScenario(n,el){
+scenario=n;
+document.querySelectorAll(".two .card").forEach(c=>c.classList.remove("selected"));
+el.classList.add("selected");
+}
+
+function selectRole(n,el){
+role=n;
+document.querySelectorAll(".three .card").forEach(c=>c.classList.remove("selected"));
+el.classList.add("selected");
+}
+
+function show(id){
+["home","game","result"].forEach(s=>{
+document.getElementById(s).classList.toggle("hidden",s!==id);
+});
+window.scrollTo(0,0);
+}
+
+function startGame(){
+state={
+round:0,
+money:role===2?1800:1500,
+env:role===0?65:50,
+people:role===1?65:50,
+dev:40,
+history:[0,0,0],
+scenario:scenario
+};
+if(scenario===1){
+state.env-=15;
+state.people-=10;
+state.money-=200;
+}
+locked=false;
+saveGame();
+show("game");
+render();
+}
+
+function clamp(n){
+return Math.max(0,Math.min(100,n));
+}
+
+function render(){
+locked=false;
+document.getElementById("round").textContent="第 "+(state.round+1)+" / 24 回合";
+document.getElementById("progress").style.width=(state.round/24*100)+"%";
+updateStats();
+
+let e=events[state.round];
+document.getElementById("eventTitle").textContent=e[0];
+document.getElementById("eventDescription").textContent=e[1];
+document.getElementById("feedback").classList.add("hidden");
+document.getElementById("next").classList.add("hidden");
+
+document.getElementById("choices").innerHTML=e.slice(2).map((name,i)=>{
+let p=plans[i];
+return `<button class="choice" onclick="choose(${i})" ${state.money<p.cost?"disabled":""}>
+<b>${["🤝","💡","🌱"][i]} ${name}</b><br>
+成本：${p.cost}｜環境 ${signed(p.env)}｜民意 ${signed(p.people)}｜發展 ${signed(p.dev)}
+</button>`;
+}).join("");
+
+if(state.money<100){
+document.getElementById("choices").innerHTML=
+'<button class="choice" onclick="recover()">暫停建設，整頓城市財政（資金 +150、民意 -5）</button>';
+}
+}
+
+function signed(n){
+return n>0?"+"+n:n;
+}
+
+function updateStats(){
+document.getElementById("money").textContent=state.money;
+document.getElementById("environment").textContent=state.env;
+document.getElementById("people").textContent=state.people;
+document.getElementById("development").textContent=state.dev;
+document.getElementById("envBar").style.width=state.env+"%";
+document.getElementById("peopleBar").style.width=state.people+"%";
+document.getElementById("devBar").style.width=state.dev+"%";
+}
+
+function choose(i){
+if(locked||state.money<plans[i].cost)return;
+locked=true;
+let p=plans[i];
+state.money-=p.cost;
+state.env=clamp(state.env+p.env);
+state.people=clamp(state.people+p.people);
+state.dev=clamp(state.dev+p.dev);
+state.history[i]++;
+
+let income=40+Math.floor(state.dev/3);
+state.money+=income;
+
+let extra="";
+if(Math.random()<0.2){
+let bonus=Math.random()<0.5;
+if(bonus){
+state.money+=80;
+extra="<br>🎉 隨機事件：獲得政府補助，資金 +80。";
+}else{
+state.money=Math.max(0,state.money-40);
+extra="<br>⚠️ 隨機事件：公共設施維修，資金 -40。";
+}
+}
+
+updateStats();
+finishChoice("政策執行成功！<br>"+p.lesson+
+"<br>本回合城市收入："+income+extra);
+}
+
+function recover(){
+if(locked)return;
+locked=true;
+state.money+=150;
+state.people=clamp(state.people-5);
+updateStats();
+finishChoice("城市進行財政整頓。暫停公共建設可能降低居民滿意度。");
+}
+
+function finishChoice(message){
+document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+let f=document.getElementById("feedback");
+f.innerHTML=message;
+f.classList.remove("hidden");
+document.getElementById("next").classList.remove("hidden");
+saveGame();
+}
+
+function nextRound(){
+if(!locked)return;
+state.round++;
+locked=false;
+if(state.round>=24){
+finishGame();
+}else{
+saveGame();
+render();
+}
+}
+
+function finishGame(){
+show("result");
+let score=Math.round((state.env+state.people+state.dev)/3);
+let rank=score>=85?"卓越永續城市":score>=70?"穩健發展城市":"持續轉型城市";
+let types=["社區共融型","科技創新型","環境永續型"];
+let style=types[state.history.indexOf(Math.max(...state.history))];
+
+document.getElementById("finalScore").textContent=score+" 分";
+document.getElementById("rank").textContent=rank;
+document.getElementById("summary").textContent=
+"你的決策風格為「"+style+"」。城市的永續發展需要在不同需求之間取得平衡。";
+
+document.getElementById("finalStats").innerHTML=
+["剩餘資金","環境品質","居民滿意度","城市發展"].map((n,i)=>
+`<div class="stat">${n}<div class="number">${[state.money,state.env,state.people,state.dev][i]}</div></div>`
+).join("");
+
+try{localStorage.removeItem("futureCitySave")}catch(e){}
+document.getElementById("resume").classList.add("hidden");
+}
+
+function saveGame(){
+try{
+localStorage.setItem("futureCitySave",JSON.stringify({state,locked,feedback:locked?document.getElementById("feedback").innerHTML:""}));
+document.getElementById("resume").classList.remove("hidden");
+}catch(e){}
+}
+
+function resumeGame(){
+try{
+let data=JSON.parse(localStorage.getItem("futureCitySave"));
+if(!data)return;
+state=data.state;
+show("game");
+render();
+if(data.locked){
+locked=true;
+finishChoice(data.feedback);
+}
+}catch(e){
+alert("無法讀取遊戲進度。");
+}
+}
+
+function goHome(){
+show("home");
+}
+
+try{
+if(localStorage.getItem("futureCitySave")){
+document.getElementById("resume").classList.remove("hidden");
+}
+}catch(e){}
+
+</script>
+</body>
+</html>
